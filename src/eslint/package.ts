@@ -28,7 +28,7 @@ const transformer: PackageJSONTransformer<
   // Add the MUST HAVE dev dependencies
   packageConf.devDependencies = packageConf.devDependencies || {};
   packageConf.devDependencies.eslint = ensureVersion(
-    '^10.15.0',
+    '^10.17.0',
     packageConf.devDependencies.eslint,
   );
   packageConf.devDependencies['@eslint/js'] = ensureVersion(
@@ -36,11 +36,11 @@ const transformer: PackageJSONTransformer<
     packageConf.devDependencies['@eslint/js'],
   );
   packageConf.devDependencies.prettier = ensureVersion(
-    '^3.10.1',
+    '^3.10.3',
     packageConf.devDependencies.prettier,
   );
   packageConf.devDependencies['eslint-config-prettier'] = ensureVersion(
-    '^10.1.8',
+    '^10.2.0',
     packageConf.devDependencies['eslint-config-prettier'],
   );
   packageConf.devDependencies['eslint-plugin-prettier'] = ensureVersion(
@@ -48,7 +48,7 @@ const transformer: PackageJSONTransformer<
     packageConf.devDependencies['eslint-plugin-prettier'],
   );
   packageConf.devDependencies['eslint-plugin-jest'] = ensureVersion(
-    '^29.17.1',
+    '^29.18.2',
     packageConf.devDependencies['eslint-plugin-jest'],
   );
 
@@ -71,7 +71,7 @@ const transformer: PackageJSONTransformer<
   // Special configuration for TypeScript
   if (configs.includes('tsesm')) {
     packageConf.devDependencies['typescript-eslint'] = ensureVersion(
-      '^8.73.0',
+      '^8.76.0',
       packageConf.devDependencies['typescript-eslint'],
     );
     // Overrides not required anymore

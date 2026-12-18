@@ -26,10 +26,10 @@ const transformer: PackageJSONTransformer<
   // Switch progressively to the native TypeScript compiler
   packageConf.devDependencies.typescript =
     packageConf.devDependencies.typescript?.startsWith('^7')
-      ? packageConf.devDependencies.typescript
+      ? ensureVersion('^7.1.2', packageConf.devDependencies.typescript)
       : ensureVersion('^6.0.3', packageConf.devDependencies.typescript);
   packageConf.devDependencies.rimraf = ensureVersion(
-    '^6.1.3',
+    '^6.1.5',
     packageConf.devDependencies.rimraf,
   );
   packageConf.devDependencies['@swc/cli'] = ensureVersion(
@@ -37,7 +37,7 @@ const transformer: PackageJSONTransformer<
     packageConf.devDependencies['@swc/cli'],
   );
   packageConf.devDependencies['@swc/core'] = ensureVersion(
-    '^1.16.1',
+    '^1.16.31',
     packageConf.devDependencies['@swc/core'],
   );
   delete packageConf.devDependencies['@swc/helpers'];

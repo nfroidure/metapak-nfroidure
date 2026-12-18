@@ -148,12 +148,12 @@ const transformer: PackageJSONTransformer<
     packageConf.devDependencies = packageConf.devDependencies || {};
 
     packageConf.devDependencies['@commitlint/cli'] = ensureVersion(
-      '^21.2.2',
+      '^21.3.0',
       packageConf.devDependencies['@commitlint/cli'],
     );
     packageConf.devDependencies['@commitlint/config-conventional'] =
       ensureVersion(
-        '^21.2.2',
+        '^21.3.0',
         packageConf.devDependencies['@commitlint/config-conventional'],
       );
     // TEMPFIX: pinning the version until issue gets resolved
