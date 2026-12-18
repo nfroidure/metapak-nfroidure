@@ -1,3 +1,5 @@
+## [22.3.2](https://github.com/nfroidure/metapak-nfroidure/compare/v22.3.1...v22.3.2) (2026-12-18)
+
 ## [22.3.1](https://github.com/nfroidure/metapak-nfroidure/compare/v22.3.0...v22.3.1) (2026-11-20)
 
 ### Bug Fixes
