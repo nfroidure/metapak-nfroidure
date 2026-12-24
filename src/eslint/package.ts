@@ -48,7 +48,7 @@ const transformer: PackageJSONTransformer<
     packageConf.devDependencies['eslint-plugin-prettier'],
   );
   packageConf.devDependencies['eslint-plugin-jest'] = ensureVersion(
-    '^29.18.2',
+    '^29.18.3',
     packageConf.devDependencies['eslint-plugin-jest'],
   );
 
@@ -71,7 +71,7 @@ const transformer: PackageJSONTransformer<
   // Special configuration for TypeScript
   if (configs.includes('tsesm')) {
     packageConf.devDependencies['typescript-eslint'] = ensureVersion(
-      '^8.76.0',
+      '^8.77.0',
       packageConf.devDependencies['typescript-eslint'],
     );
     // Overrides not required anymore

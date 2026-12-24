@@ -16,9 +16,14 @@ const transformer: PackageJSONTransformer<
   packageConf.exports =
     typeof packageConf.exports === 'object'
       ? packageConf.exports
-      : './dist/index.js';
+      : {
+          '.': {
+            import: './dist/index.js',
+            types: './dist/index.js',
+          },
+        };
   delete packageConf.main;
-  packageConf.types = './dist/index.d.ts';
+  delete packageConf.types;
 
   // Add the dev dependencies
   packageConf.devDependencies = packageConf.devDependencies || {};
@@ -29,7 +34,7 @@ const transformer: PackageJSONTransformer<
       ? ensureVersion('^7.1.2', packageConf.devDependencies.typescript)
       : ensureVersion('^6.0.3', packageConf.devDependencies.typescript);
   packageConf.devDependencies.rimraf = ensureVersion(
-    '^6.1.5',
+    '^6.1.6',
     packageConf.devDependencies.rimraf,
   );
   packageConf.devDependencies['@swc/cli'] = ensureVersion(
@@ -37,7 +42,7 @@ const transformer: PackageJSONTransformer<
     packageConf.devDependencies['@swc/cli'],
   );
   packageConf.devDependencies['@swc/core'] = ensureVersion(
-    '^1.16.31',
+    '^1.16.32',
     packageConf.devDependencies['@swc/core'],
   );
   delete packageConf.devDependencies['@swc/helpers'];

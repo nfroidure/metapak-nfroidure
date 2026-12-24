@@ -15,11 +15,16 @@ describe('private', () => {
        {
          "devDependencies": {
            "@swc/cli": "^0.8.1",
-           "@swc/core": "^1.16.31",
-           "rimraf": "^6.1.5",
+           "@swc/core": "^1.16.32",
+           "rimraf": "^6.1.6",
            "typescript": "^6.0.3",
          },
-         "exports": "./dist/index.js",
+         "exports": {
+           ".": {
+             "import": "./dist/index.js",
+             "types": "./dist/index.js",
+           },
+         },
          "metapak": {
            "configs": [
              "tsesm",
@@ -33,7 +38,6 @@ describe('private', () => {
            "rebuild": "swc ./src -s -d dist -C jsc.target=es2022",
          },
          "type": "module",
-         "types": "./dist/index.d.ts",
        }
       `);
     });

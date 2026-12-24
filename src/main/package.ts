@@ -164,11 +164,22 @@ const transformer: PackageJSONTransformer<
     );
     packageConf.devDependencies['conventional-changelog-conventionalcommits'] =
       ensureVersion(
-        '^10.2.1',
+        '^10.4.3',
         packageConf.devDependencies[
           'conventional-changelog-conventionalcommits'
         ],
       );
+
+    if (
+      !packageConf?.metapak?.data?.bundleFiles?.some((pattern: string) =>
+        pattern.startsWith('!'),
+      )
+    ) {
+      console.warn(
+        `⚠️ - The project does not exclude any file from the bundle.`,
+      );
+      console.warn(`🌍 - Save bundle size by excluding tests/snapshots files.`);
+    }
 
     delete packageConf.devDependencies.commitizen;
     delete packageConf.devDependencies['cz-conventional-changelog'];

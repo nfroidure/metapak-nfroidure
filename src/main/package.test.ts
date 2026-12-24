@@ -22,7 +22,7 @@ describe('Package transformer', () => {
          "@commitlint/cli": "^21.3.0",
          "@commitlint/config-conventional": "^21.3.0",
          "conventional-changelog": "8.1.3",
-         "conventional-changelog-conventionalcommits": "^10.2.1",
+         "conventional-changelog-conventionalcommits": "^10.4.3",
        },
        "engines": {
          "node": ">=24.14.0",
@@ -81,7 +81,7 @@ describe('Package transformer', () => {
          "@commitlint/cli": "^21.3.0",
          "@commitlint/config-conventional": "^21.3.0",
          "conventional-changelog": "8.1.3",
-         "conventional-changelog-conventionalcommits": "^10.2.1",
+         "conventional-changelog-conventionalcommits": "^10.4.3",
        },
        "engines": {
          "node": ">=24.14.0",
