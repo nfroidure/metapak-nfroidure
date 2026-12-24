@@ -19,7 +19,7 @@ const transformer: PackageJSONTransformer<
       : {
           '.': {
             import: './dist/index.js',
-            types: './dist/index.js',
+            types: './dist/index.d.ts',
           },
         };
   delete packageConf.main;

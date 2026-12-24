@@ -22,7 +22,7 @@ describe('private', () => {
          "exports": {
            ".": {
              "import": "./dist/index.js",
-             "types": "./dist/index.js",
+             "types": "./dist/index.d.ts",
            },
          },
          "metapak": {

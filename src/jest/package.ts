@@ -53,7 +53,7 @@ const transformer: PackageJSONTransformer<
             typeof packageConf.jest?.moduleNameMapper === 'object'
               ? packageConf.jest?.moduleNameMapper
               : {}),
-            '(.+)\\.js': '$1',
+            '^(\\.{1,2}/.*)\\.js$': '$1',
           },
           extensionsToTreatAsEsm: ['.ts'],
           preset: undefined,

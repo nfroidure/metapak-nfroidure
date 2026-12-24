@@ -84,7 +84,7 @@ describe('mocha', () => {
            "globals": undefined,
            "moduleNameMapper": {
              "#(.*)": "<rootDir>/../../node_modules/$1",
-             "(.+)\\.js": "$1",
+             "^(\\.{1,2}/.*)\\.js$": "$1",
            },
            "preset": undefined,
            "roots": [
