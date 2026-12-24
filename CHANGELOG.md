@@ -1,3 +1,9 @@
+## [23.0.1](https://github.com/nfroidure/metapak-nfroidure/compare/v23.0.0...v23.0.1) (2026-12-24)
+
+### Bug Fixes
+
+* fix content mapper for exports ([bde8a6e](https://github.com/nfroidure/metapak-nfroidure/commit/bde8a6eea7e9b8d8cf63e9c2a62e5b7f74c7ba75))
+
 ## [23.0.0](https://github.com/nfroidure/metapak-nfroidure/compare/v22.3.2...v23.0.0) (2026-12-24)
 
 ### Features
