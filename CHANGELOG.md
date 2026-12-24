@@ -1,3 +1,9 @@
+## [23.0.0](https://github.com/nfroidure/metapak-nfroidure/compare/v22.3.2...v23.0.0) (2026-12-24)
+
+### Features
+
+* warn when bundle is not optimized ([5b84ed6](https://github.com/nfroidure/metapak-nfroidure/commit/5b84ed672c6ba9ee8c0ec8910695f4fbac7e7e3d))
+
 ## [22.3.2](https://github.com/nfroidure/metapak-nfroidure/compare/v22.3.1...v22.3.2) (2026-12-18)
 
 ## [22.3.1](https://github.com/nfroidure/metapak-nfroidure/compare/v22.3.0...v22.3.1) (2026-11-20)

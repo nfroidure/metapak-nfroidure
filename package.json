@@ -30,7 +30,7 @@
   },
   "name": "metapak-nfroidure",
   "description": "A metapak module for my open source projects.",
-  "version": "22.3.2",
+  "version": "23.0.0",
   "type": "module",
   "exports": {
     "./package.json": {
