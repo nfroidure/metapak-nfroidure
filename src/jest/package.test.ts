@@ -1,20 +1,31 @@
-import { describe, test, expect } from '@jest/globals';
+import { describe, test, beforeEach, expect, jest } from '@jest/globals';
 import packageTransformer from './package.js';
+import { type LogService } from 'metapak';
 
-describe('mocha', () => {
+describe('jest', () => {
   describe('Package transformer', () => {
+    const PROJECT_DIR = '/lol/';
+    const log = jest.fn<LogService>();
+
+    beforeEach(() => {
+      log.mockReset();
+    });
+
     test('should work with some files', () => {
       expect(
-        packageTransformer({
-          metapak: {
-            configs: ['jest'],
-            data: {},
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['jest'],
+              data: {},
+            },
+            scripts: {
+              test: '',
+            },
+            dependencies: {},
           },
-          scripts: {
-            test: '',
-          },
-          dependencies: {},
-        }),
+          { PROJECT_DIR, log },
+        ),
       ).toMatchInlineSnapshot(`
        {
          "dependencies": {},
@@ -49,22 +60,25 @@ describe('mocha', () => {
 
     test('should work with child packages', () => {
       expect(
-        packageTransformer({
-          metapak: {
-            configs: ['jest', 'tsesm'],
-            data: {
-              childPackage: true,
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['jest', 'tsesm'],
+              data: {
+                childPackage: true,
+              },
+            },
+            jest: {
+              moduleNameMapper: {
+                '#(.*)': '<rootDir>/../../node_modules/$1',
+              },
+            },
+            dependencies: {
+              '@types/jest': '^28.1.1',
             },
           },
-          jest: {
-            moduleNameMapper: {
-              '#(.*)': '<rootDir>/../../node_modules/$1',
-            },
-          },
-          dependencies: {
-            '@types/jest': '^28.1.1',
-          },
-        }),
+          { PROJECT_DIR, log },
+        ),
       ).toMatchInlineSnapshot(`
        {
          "dependencies": {

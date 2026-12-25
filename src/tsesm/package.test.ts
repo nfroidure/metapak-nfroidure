@@ -1,16 +1,27 @@
-import { describe, test, expect } from '@jest/globals';
+import { describe, test, beforeEach, expect, jest } from '@jest/globals';
 import packageTransformer from './package.js';
+import { type LogService } from 'metapak';
 
-describe('private', () => {
+describe('tsesm', () => {
   describe('Package transformer', () => {
+    const PROJECT_DIR = '/lol/';
+    const log = jest.fn<LogService>();
+
+    beforeEach(() => {
+      log.mockReset();
+    });
+
     test('should work', () => {
       expect(
-        packageTransformer({
-          metapak: {
-            configs: ['tsesm'],
-            data: {},
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['tsesm'],
+              data: {},
+            },
           },
-        }),
+          { PROJECT_DIR, log },
+        ),
       ).toMatchInlineSnapshot(`
        {
          "devDependencies": {

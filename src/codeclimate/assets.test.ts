@@ -4,7 +4,7 @@ import path from 'node:path';
 import assetsTransformer from './assets.js';
 import { type LogService, type FSService } from 'metapak';
 
-describe('TravisCI', () => {
+describe('codeclimate', () => {
   const fs = {
     readFileAsync: jest.fn<FSService['readFileAsync']>(),
     writeFileAsync: jest.fn<FSService['writeFileAsync']>(),

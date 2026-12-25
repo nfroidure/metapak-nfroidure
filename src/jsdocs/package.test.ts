@@ -1,21 +1,32 @@
-import { describe, test, expect } from '@jest/globals';
+import { describe, test, beforeEach, expect, jest } from '@jest/globals';
 import packageTransformer from './package.js';
+import { type LogService } from 'metapak';
 
-describe('Package transformer for jsdocs', () => {
-  test('should work with an empty package.json', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['jsdocs'],
-          data: {
-            files: 'yolo.js',
+describe('jsdocs', () => {
+  describe('Package transformer', () => {
+    const PROJECT_DIR = '/lol/';
+    const log = jest.fn<LogService>();
+
+    beforeEach(() => {
+      log.mockReset();
+    });
+    test('should work with an empty package.json', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['jsdocs'],
+              data: {
+                files: 'yolo.js',
+              },
+            },
+            greenkeeper: {
+              ignore: [],
+            },
           },
-        },
-        greenkeeper: {
-          ignore: [],
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
 {
   "devDependencies": {
     "jsdoc-to-markdown": "^9.1.3",
@@ -38,23 +49,26 @@ describe('Package transformer for jsdocs', () => {
   },
 }
 `);
-  });
+    });
 
-  test('should work with a typescript setup', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['jsdocs', 'typescript'],
-          data: {
-            files: 'yolo.ts',
-            distFiles: 'yolo.js',
+    test('should work with a typescript setup', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['jsdocs', 'typescript'],
+              data: {
+                files: 'yolo.ts',
+                distFiles: 'yolo.js',
+              },
+            },
+            greenkeeper: {
+              ignore: [],
+            },
           },
-        },
-        greenkeeper: {
-          ignore: [],
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
 {
   "devDependencies": {
     "jsdoc-to-markdown": "^9.1.3",
@@ -79,5 +93,6 @@ describe('Package transformer for jsdocs', () => {
   },
 }
 `);
+    });
   });
 });

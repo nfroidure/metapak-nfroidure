@@ -1,21 +1,33 @@
-import { describe, test, expect } from '@jest/globals';
+import { describe, test, beforeEach, expect, jest } from '@jest/globals';
 import packageTransformer from './package.js';
+import { type LogService } from 'metapak';
 
-describe('Package transformer for jsdocs', () => {
-  test('should work with an empty package.json', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['jsarch'],
-          data: {
-            files: 'yolo.js',
+describe('jsarch', () => {
+  describe('Package transformer', () => {
+    const PROJECT_DIR = '/lol/';
+    const log = jest.fn<LogService>();
+
+    beforeEach(() => {
+      log.mockReset();
+    });
+
+    test('should work with an empty package.json', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['jsarch'],
+              data: {
+                files: 'yolo.js',
+              },
+            },
+            greenkeeper: {
+              ignore: [],
+            },
           },
-        },
-        greenkeeper: {
-          ignore: [],
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
      {
        "devDependencies": {
          "jsarch": "^7.1.2",
@@ -38,23 +50,26 @@ describe('Package transformer for jsdocs', () => {
        },
      }
     `);
-  });
+    });
 
-  test('should work with child package', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['jsarch'],
-          data: {
-            childPackage: true,
-            files: 'yolo.js',
+    test('should work with child package', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['jsarch'],
+              data: {
+                childPackage: true,
+                files: 'yolo.js',
+              },
+            },
+            greenkeeper: {
+              ignore: [],
+            },
           },
-        },
-        greenkeeper: {
-          ignore: [],
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
      {
        "devDependencies": {
          "jsarch": "^7.1.2",
@@ -76,23 +91,26 @@ describe('Package transformer for jsdocs', () => {
        },
      }
     `);
-  });
+    });
 
-  test('should work with typescrit configs', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['jsarch', 'typescript'],
-          data: {
-            childPackage: true,
-            files: 'yolo.js',
+    test('should work with typescrit configs', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['jsarch', 'typescript'],
+              data: {
+                childPackage: true,
+                files: 'yolo.js',
+              },
+            },
+            greenkeeper: {
+              ignore: [],
+            },
           },
-        },
-        greenkeeper: {
-          ignore: [],
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
      {
        "devDependencies": {
          "jsarch": "^7.1.2",
@@ -115,5 +133,6 @@ describe('Package transformer for jsdocs', () => {
        },
      }
     `);
+    });
   });
 });

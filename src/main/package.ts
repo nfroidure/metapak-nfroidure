@@ -17,7 +17,7 @@ const transformer: PackageJSONTransformer<
     bundleFiles?: string[];
   },
   unknown
-> = (packageConf) => {
+> = (packageConf, { log }) => {
   const {
     metapak: { data },
   } = packageConf;
@@ -175,10 +175,14 @@ const transformer: PackageJSONTransformer<
         pattern.startsWith('!'),
       )
     ) {
-      console.warn(
+      log(
+        'warning',
         `⚠️ - The project does not exclude any file from the bundle.`,
       );
-      console.warn(`🌍 - Save bundle size by excluding tests/snapshots files.`);
+      log(
+        'warning',
+        `🌍 - Save bundle size by excluding tests/snapshots files.`,
+      );
     }
 
     delete packageConf.devDependencies.commitizen;

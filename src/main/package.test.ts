@@ -1,16 +1,28 @@
-import { describe, test, expect } from '@jest/globals';
+import { describe, test, beforeEach, expect, jest } from '@jest/globals';
 import packageTransformer from './package.js';
+import { type LogService } from 'metapak';
 
-describe('Package transformer', () => {
-  test('should work with an empty package.json', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['main'],
-          data: {},
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+describe('main', () => {
+  describe('Package transformer', () => {
+    const PROJECT_DIR = '/lol/';
+    const log = jest.fn<LogService>();
+
+    beforeEach(() => {
+      log.mockReset();
+    });
+
+    test('should work with an empty package.json', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['main'],
+              data: {},
+            },
+          },
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
      {
        "author": {
          "email": "nicolas.froidure@insertafter.com",
@@ -57,19 +69,22 @@ describe('Package transformer', () => {
        "version": "0.0.0",
      }
     `);
-  });
+    });
 
-  test('should work with a root package', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['main'],
-          data: {
-            rootPackage: true,
+    test('should work with a root package', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['main'],
+              data: {
+                rootPackage: true,
+              },
+            },
           },
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
      {
        "author": {
          "email": "nicolas.froidure@insertafter.com",
@@ -117,19 +132,22 @@ describe('Package transformer', () => {
        },
      }
     `);
-  });
+    });
 
-  test('should work with a child package.json', () => {
-    expect(
-      packageTransformer({
-        metapak: {
-          configs: ['main'],
-          data: {
-            childPackage: true,
+    test('should work with a child package.json', () => {
+      expect(
+        packageTransformer(
+          {
+            metapak: {
+              configs: ['main'],
+              data: {
+                childPackage: true,
+              },
+            },
           },
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
      {
        "author": {
          "email": "nicolas.froidure@insertafter.com",
@@ -167,23 +185,26 @@ describe('Package transformer', () => {
        "version": "0.0.0",
      }
     `);
-  });
+    });
 
-  test('should let existing lin & test scripts', () => {
-    expect(
-      packageTransformer({
-        scripts: {
-          test: 'echo "Testing is doubting"',
-          lint: 'echo "Linting is fearing"',
-        },
-        metapak: {
-          configs: ['main'],
-          data: {
-            childPackage: true,
+    test('should let existing lin & test scripts', () => {
+      expect(
+        packageTransformer(
+          {
+            scripts: {
+              test: 'echo "Testing is doubting"',
+              lint: 'echo "Linting is fearing"',
+            },
+            metapak: {
+              configs: ['main'],
+              data: {
+                childPackage: true,
+              },
+            },
           },
-        },
-      }),
-    ).toMatchInlineSnapshot(`
+          { PROJECT_DIR, log },
+        ),
+      ).toMatchInlineSnapshot(`
      {
        "author": {
          "email": "nicolas.froidure@insertafter.com",
@@ -221,5 +242,6 @@ describe('Package transformer', () => {
        "version": "0.0.0",
      }
     `);
+    });
   });
 });
